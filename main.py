@@ -47,7 +47,7 @@ def main():
             for sht in shots:
                 if aster.collides_with(sht):
                     log_event("asteroid_shot")
-                    aster.kill()
+                    aster.split()
                     sht.kill()
         pygame.display.flip()
         dt = clock.tick(60) / 1000
