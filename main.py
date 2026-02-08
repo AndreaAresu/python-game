@@ -9,6 +9,7 @@ import sys
 
 def main():
     pygame.init()
+    print(f"\nStarting Asteroids with pygame version: {pygame.version.ver}")
     clock = pygame.time.Clock()
     dt = 0
     updatable = pygame.sprite.Group()
@@ -43,12 +44,14 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            for sht in shots:
+                if aster.collides_with(sht):
+                    log_event("asteroid_shot")
+                    aster.kill()
+                    sht.kill()
         pygame.display.flip()
         dt = clock.tick(60) / 1000
 
-    print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
-    print(f"Screen width: {SCREEN_WIDTH}")
-    print(f"Screen height: {SCREEN_HEIGHT}")
 
 
 
